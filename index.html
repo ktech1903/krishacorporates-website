@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krisha Corporates — Solutions built around you</title>
+<meta name="description" content="Krisha Corporates builds custom websites, business apps, CRM and ERP systems for small businesses, made around how your business works.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#0D0D0D; --panel:#161616; --line:#2A2A2A; --text:#FFFFFF; --muted:#B5B5B5; --dim:#8A8A8A;
+  --accent:#FFE14D; --paper:#F3F1EA; --ink:#0D0D0D;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.mono{font-family:'JetBrains Mono',monospace}
+.display{font-family:Unbounded,sans-serif;letter-spacing:-.02em;line-height:1}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.brand{font-family:Unbounded,sans-serif;font-weight:800;font-size:18px;text-decoration:none}
+.brand span{color:var(--accent);font-weight:500}
+.status{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:#E5E5E5}
+.chev{color:var(--accent);font-weight:600;font-size:16px;line-height:1}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(255,225,77,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,225,77,.55)}70%{box-shadow:0 0 0 9px rgba(255,225,77,0)}100%{box-shadow:0 0 0 0 rgba(255,225,77,0)}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+
+/* hero */
+.hero{padding:48px 0 64px}
+.hero h1{font-size:clamp(40px,9vw,96px);font-weight:800;margin:0;letter-spacing:-.04em;line-height:1.05}
+.hero h1 span{color:var(--accent)}
+.chips{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{border:1.5px solid #4A4A4A;border-radius:999px;padding:8px 18px;font-size:16px;font-weight:500}
+.hero .sub{display:flex;align-items:center;gap:14px;margin-top:8px}
+.hero .sub b{font-family:Unbounded,sans-serif;font-weight:500;color:var(--accent);font-size:clamp(20px,4.5vw,40px);letter-spacing:-.02em}
+.hero .sub i{flex:1;height:1px;background:var(--line)}
+.lead{font-size:clamp(18px,2.4vw,22px);max-width:640px;margin:28px 0 0;color:#EDEDED}
+.lead strong{color:var(--accent);font-weight:600}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--line)}
+.btn svg{flex-shrink:0}
+.btn.primary{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.btn.primary:hover{background:#FFEB85}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.tagrow{margin-top:28px;font-size:13px;color:var(--dim)}
+
+/* sections */
+section{padding:72px 0;border-top:1px solid var(--line)}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);margin:0 0 14px}
+h2{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(28px,5vw,44px);letter-spacing:-.03em;line-height:1.1;margin:0 0 12px}
+.intro{color:var(--muted);max-width:620px;margin:0 0 36px}
+
+/* services */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card .num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim)}
+.card h3{font-family:Unbounded,sans-serif;font-weight:500;font-size:19px;letter-spacing:-.01em;margin:12px 0 8px;line-height:1.25}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.card li{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#D6D6D6;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.card.hl{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.card.hl p,.card.hl .num{color:#2B2B2B}
+.card.hl li{color:var(--ink);border-color:rgba(0,0,0,.25)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;counter-reset:s}
+.step{padding:24px;border-radius:18px;border:1px dashed #3A3A3A}
+.step .k{font-family:Unbounded,sans-serif;font-weight:800;font-size:40px;color:var(--accent);line-height:1}
+.step h3{font-size:18px;margin:14px 0 6px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+
+/* projects */
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+.p{background:var(--paper);color:var(--ink);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.p .meta{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.p .type{font-family:'JetBrains Mono',monospace;font-size:12px;color:#4D4D4D}
+.pill{font-family:'JetBrains Mono',monospace;font-size:11.5px;background:var(--ink);color:var(--accent);padding:3px 10px;border-radius:999px}
+.p h3{font-family:Unbounded,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.02em;margin:0;line-height:1.2}
+.p p{margin:0;color:#333;font-size:15px}
+.p ul{margin:4px 0 0;padding-left:18px;color:#333;font-size:14.5px}
+.p ul li{margin:2px 0}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.why div{border-left:2px solid var(--accent);padding-left:16px}
+.why h3{font-size:17px;margin:0 0 4px}
+.why p{margin:0;color:var(--muted);font-size:15px}
+
+/* contact */
+.contact{background:var(--accent);color:var(--ink);border-radius:24px;padding:clamp(28px,5vw,56px);margin:72px 0 24px}
+.contact h2{color:var(--ink)}
+.contact .intro{color:#2B2B2B;margin-bottom:28px}
+.contact .btn.primary{background:var(--ink);color:var(--accent);border-color:var(--ink)}
+.contact .btn.primary:hover{background:#262626}
+.contact .btn.ghost{border-color:rgba(0,0,0,.35);color:var(--ink)}
+.contact .btn.ghost:hover{border-color:var(--ink)}
+.details{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin-top:32px;font-family:'JetBrains Mono',monospace;font-size:14px;align-items:baseline}
+.details dt{font-size:11.5px;letter-spacing:.06em;color:#4A4A00}
+.details dd{margin:0;font-weight:500;word-break:break-word}
+footer{padding:24px 0 48px;color:var(--dim);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="#top">krisha <span>corporates</span></a>
+  <div class="status">taking new projects <span class="chev" aria-hidden="true">»</span></div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <h1 class="display">Apps &amp; websites<br><span>for your business.</span></h1>
+  <ul class="chips" aria-label="What I build"><li>Billing</li><li>Stock</li><li>Customers</li><li>ERP</li></ul>
+  <p class="lead">Made the way <strong>you</strong> work. No tech knowledge needed. Tell me how your business runs, and I’ll build exactly what you need — no off-the-shelf templates.</p>
+  <div class="ctas">
+    <a class="btn primary" href="https://wa.me/918347769529?text=Hi%20Krisha%2C%20I%20saw%20your%20card%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg>
+      Chat on WhatsApp
+    </a>
+    <a class="btn ghost" href="#work">See my projects</a>
+  </div>
+</div>
+
+<section id="services" aria-labelledby="h-services">
+  <p class="eyebrow">// what I do</p>
+  <h2 id="h-services">Services</h2>
+  <p class="intro">Every business runs differently, so nothing here is one-size-fits-all. Each project is designed around your process, your team and your budget.</p>
+  <div class="grid">
+    <article class="card">
+      <span class="num">01</span>
+      <h3>Business websites</h3>
+      <p>Fast, mobile-friendly websites that make your business look trustworthy online and bring enquiries to you.</p>
+      <ul><li>company sites</li><li>portfolios</li><li>landing pages</li></ul>
+    </article>
+    <article class="card hl">
+      <span class="num">02</span>
+      <h3>Custom business apps</h3>
+      <p>Software made for the way you actually work — so you stop forcing your business into a generic tool.</p>
+      <ul><li>billing</li><li>stock</li><li>inventory</li></ul>
+    </article>
+    <article class="card">
+      <span class="num">03</span>
+      <h3>CRM systems</h3>
+      <p>Keep every customer, lead and follow-up in one place, so no enquiry or sale slips through the cracks.</p>
+      <ul><li>leads</li><li>follow-ups</li><li>sales tracking</li></ul>
+    </article>
+    <article class="card">
+      <span class="num">04</span>
+      <h3>ERP systems</h3>
+      <p>One system for purchase, production, stock, sales and accounts — built around how your business actually runs.</p>
+      <ul><li>purchase</li><li>production</li><li>sales &amp; accounts</li></ul>
+    </article>
+    <article class="card">
+      <span class="num">05</span>
+      <h3>Project consulting</h3>
+      <p>Planning something new? I’ll help you figure out what to build, the right approach and what it will take — before you spend.</p>
+      <ul><li>new ideas</li><li>planning</li><li>tech advice</li></ul>
+    </article>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="h-how">
+  <p class="eyebrow">// how it works</p>
+  <h2 id="h-how">Simple, from idea to launch</h2>
+  <p class="intro">You don’t need to know tech. You just need to know your business — I handle the rest.</p>
+  <div class="steps">
+    <div class="step"><div class="k">1</div><h3>Tell me your need</h3><p>A quick chat about your business, your problem and what you want it to do.</p></div>
+    <div class="step"><div class="k">2</div><h3>I build it for you</h3><p>Designed and built around your exact requirements, with your feedback along the way.</p></div>
+    <div class="step"><div class="k">3</div><h3>Launch &amp; support</h3><p>I set it up, show you how it works, and stay available to improve it as you grow.</p></div>
+  </div>
+</section>
+
+<section id="work" aria-labelledby="h-work">
+  <p class="eyebrow">// selected work</p>
+  <h2 id="h-work">Projects</h2>
+  <p class="intro">A few things I’ve built — each one made for a specific need.</p>
+  <div class="proj">
+    <article class="p">
+      <div class="meta"><span class="type">business management app</span><span class="pill">new name coming soon</span></div>
+      <h3>Kosh</h3>
+      <p>An all-in-one app to run a business from one place, with a built-in AI assistant that users can choose as a male or female assistant.</p>
+    </article>
+    <article class="p">
+      <div class="meta"><span class="type">ERP system</span><span class="pill">manufacturing</span></div>
+      <h3>ERP for a manufacturer</h3>
+      <p>A custom ERP built for an agrochemical manufacturer, shaped around how their operations actually run.</p>
+    </article>
+    <article class="p">
+      <div class="meta"><span class="type">CRM system</span><span class="pill">personal project</span></div>
+      <h3>Personal CRM for a BD Manager</h3>
+      <p>A personal CRM built for a Business Development &amp; Partnerships Manager, to keep contacts, partners, leads and follow-ups organised in one place.</p>
+    </article>
+  </div>
+</section>
+
+<section id="why" aria-labelledby="h-why">
+  <p class="eyebrow">// why work with me</p>
+  <h2 id="h-why">Made for you, not for everyone</h2>
+  <div class="why" style="margin-top:28px">
+    <div><h3>Fully customised</h3><p>Built around your process — no paying for features you don’t need.</p></div>
+    <div><h3>Plain language</h3><p>No tech jargon. You always know what’s being built and why.</p></div>
+    <div><h3>GST registered</h3><p>A registered business with proper invoicing for your company.</p></div>
+    <div><h3>Direct contact</h3><p>You talk to the person building your project — on WhatsApp, anytime.</p></div>
+  </div>
+</section>
+
+<div class="contact" id="contact">
+  <h2>Let’s build something that fits.</h2>
+  <p class="intro">Tell me what your business needs. The first conversation is free.</p>
+  <div class="ctas" style="margin-top:0">
+    <a class="btn primary" href="https://wa.me/918347769529?text=Hi%20Krisha%2C%20I%20saw%20your%20card%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg>
+      Chat on WhatsApp
+    </a>
+    <a class="btn ghost" href="tel:+918347769529">Call +91 83477 69529</a>
+    <a class="btn ghost" href="mailto:krishapatel1909@gmail.com">Email me</a>
+  </div>
+  <dl class="details">
+    <dt>NAME</dt><dd>Krisha Patel · Your Tech Partner</dd>
+    <dt>CALL/WA</dt><dd>+91 83477 69529</dd>
+    <dt>EMAIL</dt><dd>krishapatel1909@gmail.com</dd>
+    <dt>GSTIN</dt><dd>24GTSPP0885H1Z0</dd>
+  </dl>
+</div>
+</main>
+
+<footer>
+  <span>© 2026 Krisha Corporates</span>
+  <span class="mono">solutions built around you.</span>
+</footer>
+</div>
+</body>
+</html>
