@@ -10,14 +10,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{
-  --bg:#0D0D0D; --panel:#161616; --line:#2A2A2A; --text:#FFFFFF; --muted:#B5B5B5; --dim:#8A8A8A;
+  --bg:#F3F1EA; --panel:#FFFFFF; --line:#E0DBCF; --text:#0D0D0D; --muted:#55524B; --dim:#6E6A60;
   --accent:#FFE14D; --paper:#F3F1EA; --ink:#0D0D0D;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.darkband{background:#0D0D0D;color:#FFFFFF;border-radius:0 0 28px 28px}
+.darkband .btn.ghost{border-color:#3A3A3A;color:#FFFFFF}
+.flower{position:absolute;pointer-events:none}
+#services{overflow:hidden}
 .mono{font-family:'JetBrains Mono',monospace}
 .display{font-family:Unbounded,sans-serif;letter-spacing:-.02em;line-height:1}
 
@@ -53,8 +57,9 @@ a{color:inherit}
 .tagrow{margin-top:28px;font-size:13px;color:var(--dim)}
 
 /* sections */
-section{padding:56px 0;border-top:1px solid var(--line)}
-.eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);margin:0 0 14px}
+section{padding:56px 0;border-top:1px solid var(--line);position:relative}
+section > *{position:relative}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;color:#7A6200;margin:0 0 14px}
 h2{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(22px,3.6vw,32px);letter-spacing:-.03em;line-height:1.1;margin:0 0 12px}
 .intro{color:var(--muted);max-width:600px;margin:0 0 28px;font-size:15.5px}
 
@@ -65,21 +70,21 @@ h2{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(22px,3.6vw,3
 .card h3{font-family:Unbounded,sans-serif;font-weight:500;font-size:16.5px;letter-spacing:-.01em;margin:12px 0 8px;line-height:1.25}
 .card p{margin:0;color:var(--muted);font-size:14.5px}
 .card ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.card li{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#D6D6D6;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.card li{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 .card.hl{background:var(--accent);color:var(--ink);border-color:var(--accent)}
 .card.hl p,.card.hl .num{color:#2B2B2B}
 .card.hl li{color:var(--ink);border-color:rgba(0,0,0,.25)}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;counter-reset:s}
-.step{padding:24px;border-radius:18px;border:1px dashed #3A3A3A}
-.step .k{font-family:Unbounded,sans-serif;font-weight:800;font-size:28px;color:var(--accent);line-height:1}
+.step{padding:24px;border-radius:18px;border:1.5px dashed #C9C4B8;background:rgba(255,255,255,.55)}
+.step .k{font-family:Unbounded,sans-serif;font-weight:800;font-size:22px;color:var(--ink);background:var(--accent);display:inline-block;padding:6px 14px;border-radius:10px;border:1.5px solid var(--ink);box-shadow:2.5px 2.5px 0 var(--ink);line-height:1}
 .step h3{font-size:16.5px;margin:12px 0 6px}
 .step p{margin:0;color:var(--muted);font-size:14.5px}
 
 /* projects */
 .proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
-.p{background:var(--paper);color:var(--ink);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.p{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px}
 .p .meta{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 .p .type{font-family:'JetBrains Mono',monospace;font-size:12px;color:#4D4D4D}
 .pill{font-family:'JetBrains Mono',monospace;font-size:11.5px;background:var(--ink);color:var(--accent);padding:3px 10px;border-radius:999px}
@@ -109,14 +114,13 @@ footer{padding:24px 0 48px;color:var(--dim);font-size:13px;display:flex;justify-
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="darkband" id="top"><div class="wrap">
 
 <header class="top">
   <a class="brand" href="#top">krisha <span>corporates</span></a>
   <div class="status">taking new projects <span class="chev" aria-hidden="true">»</span></div>
 </header>
 
-<main id="top">
 <div class="hero">
   <h1 class="display">Apps &amp; websites<br><span>for your business.</span></h1>
   <ul class="chips" aria-label="What I build"><li>Billing</li><li>Stock</li><li>Customers</li><li>ERP</li></ul>
@@ -129,8 +133,12 @@ footer{padding:24px 0 48px;color:var(--dim);font-size:13px;display:flex;justify-
     <a class="btn ghost" href="#work">See my projects</a>
   </div>
 </div>
+</div></div>
 
+<div class="wrap">
+<main>
 <section id="services" aria-labelledby="h-services">
+  <svg class="flower" width="240" height="240" viewBox="-50 -50 100 100" style="right:-110px;top:-60px" aria-hidden="true"><g fill="#0D0D0D" opacity="0.06"><ellipse cx="0" cy="-25" rx="11" ry="24" transform="rotate(0)"/><ellipse cx="0" cy="-25" rx="11" ry="24" transform="rotate(45)"/><ellipse cx="0" cy="-25" rx="11" ry="24" transform="rotate(90)"/><ellipse cx="0" cy="-25" rx="11" ry="24" transform="rotate(135)"/><ellipse cx="0" cy="-25" rx="11" ry="24" transform="rotate(180)"/><ellipse cx="0" cy="-25" rx="11" ry="24" transform="rotate(225)"/><ellipse cx="0" cy="-25" rx="11" ry="24" transform="rotate(270)"/><ellipse cx="0" cy="-25" rx="11" ry="24" transform="rotate(315)"/></g><circle r="9" fill="#FFE14D" opacity="0.6"/></svg>
   <p class="eyebrow">// what I do</p>
   <h2 id="h-services">Services</h2>
   <p class="intro">Every business runs differently, so nothing here is one-size-fits-all. Each project is designed around your process, your team and your budget.</p>
