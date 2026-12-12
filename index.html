@@ -102,6 +102,19 @@ h2{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(22px,3.6vw,3
 .pb .lbl{flex-shrink:0;width:62px;text-align:center;box-sizing:border-box;font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--bg);border:1px solid var(--line);padding:2px 8px;border-radius:6px;margin-top:2px}
 .pb .lbl.built{background:var(--accent);border-color:var(--ink)}
 .pb p{margin:0;color:var(--muted);font-size:14.5px}.pb p.b{color:var(--ink)}
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-bottom:26px}
+.pc{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}
+.pc.rec{background:var(--accent);border:1.5px solid var(--ink)}
+.pc .badge{position:absolute;top:-11px;right:16px;font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--ink);color:var(--accent);padding:3px 10px;border-radius:999px}
+.pc h3{font-size:15px;margin:0;font-weight:600}
+.pc .from{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-top:10px}
+.pc .amt{font-family:Unbounded,sans-serif;font-weight:800;font-size:24px;letter-spacing:-.02em;margin-top:2px}
+.pc .amt.q{font-size:19px}
+.pc p{margin:10px 0 0;color:var(--muted);font-size:14px}.pc.rec p,.pc.rec .from{color:#2B2B2B}
+.pc.dark{background:#0D0D0D;color:#fff;border-color:#0D0D0D}.pc.dark p,.pc.dark .from{color:#C9C9C9}.pc.dark .amt{color:var(--accent)}
+.sub-h{font-family:Unbounded,sans-serif;font-weight:500;font-size:16px;margin:0 0 12px}
+.fine{font-size:13.5px;color:var(--muted);margin-top:4px}
 /* why */
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
 .why div{border-left:2px solid var(--accent);padding-left:16px}
@@ -236,6 +249,27 @@ footer{padding:24px 0 48px;color:var(--dim);font-size:13px;display:flex;justify-
       <div class="pb"><span class="lbl built">Built</span><p class="b">A study journey of short illustrated lessons with Sanskrit shlokas, flashcards, quizzes and a place to ask questions.</p></div>
     </article>
   </div>
+</section>
+
+<section id="pricing" aria-labelledby="h-pricing">
+  <p class="eyebrow">// pricing</p>
+  <h2 id="h-pricing">Clear prices. No surprises.</h2>
+  <p class="intro">Starting prices for websites, and honest custom quotes for software, because every business needs something different. All prices + 18% GST. Your first call is free.</p>
+
+  <h3 class="sub-h">Built for you</h3>
+  <div class="price-grid">
+    <div class="pc"><h3>Starter website</h3><div class="from">starting from</div><div class="amt">₹7,999</div><p>Up to 5 pages · mobile-friendly · WhatsApp button · 1 month of support</p></div>
+    <div class="pc rec"><span class="badge">recommended</span><h3>Business website</h3><div class="from">starting from</div><div class="amt">₹14,999</div><p>Up to 10 pages · enquiry form · Google Maps · Google search setup</p></div>
+    <div class="pc"><h3>Custom app / CRM</h3><div class="from">priced to your needs</div><div class="amt q">Custom quote</div><p>Built around your process, with logins, reports and training</p></div>
+    <div class="pc"><h3>Custom ERP</h3><div class="from">priced to your needs</div><div class="amt q">Custom quote</div><p>Built module by module: sales, stock, purchase, HR and more</p></div>
+  </div>
+
+  <h3 class="sub-h">MME apps</h3>
+  <div class="price-grid">
+    <div class="pc dark"><h3>MME for PG</h3><div class="from">one-time setup</div><div class="amt">₹19,999</div><p>Then ₹3,000/month per site for maintenance. <b style="color:#fff">First 2 months of maintenance free.</b> Discounts depending on your PG's size.</p></div>
+    <div class="pc dark"><h3>MME for Money</h3><div class="from">built for your business</div><div class="amt q">Custom quote</div><p>Our accounting and business app, customised to how your business works.</p></div>
+  </div>
+  <p class="fine">Prices exclude 18% GST. Discounts may apply in some cases. Final quote after a free call about your needs.</p>
 </section>
 
 <section id="why" aria-labelledby="h-why">
